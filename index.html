@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printloft 3D — 3D-printed home decor, made in the UK</title>
+<meta name="description" content="3D-printed wall art, lamp shades and planters, made to order in the UK. Custom sizes and designs welcome.">
+<style>
+  :root{
+    --bg:#0a0a10; --panel:#13131c; --line:#26263a;
+    --text:#e8e8f2; --muted:#9a9ab0;
+    --a1:#8b5cf6; --a2:#22d3ee; --gold:#d4af37;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Inter,sans-serif;line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,10,16,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.12em;font-size:15px}
+  .logo b{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav a.link{color:var(--muted);font-size:14px;margin-left:24px;transition:color .2s}
+  .nav a.link:hover{color:var(--text)}
+  .btn{display:inline-block;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .15s,box-shadow .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;box-shadow:0 6px 24px rgba(139,92,246,.35)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  header.hero{position:relative;min-height:76vh;display:flex;align-items:center;overflow:hidden}
+  .orbs{position:absolute;inset:0;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .o1{width:520px;height:520px;background:#6d28d9;top:-160px;left:-120px}
+  .o2{width:420px;height:420px;background:#0e7490;top:120px;right:-100px}
+  .o3{width:300px;height:300px;background:#d4af3733;bottom:-80px;left:35%}
+  .polys{position:absolute;inset:0;opacity:.16}
+  .hero .wrap{position:relative;z-index:2;padding-top:64px;padding-bottom:96px}
+  h1{font-size:clamp(38px,6vw,66px);font-weight:800;line-height:1.08;letter-spacing:-.02em;max-width:780px}
+  h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:18px;max-width:560px;margin:20px 0 32px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  section{padding:88px 0}
+  .eyebrow{color:var(--a2);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+  h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.01em;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:620px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:44px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:#3d3d5c}
+  .card .art{background:linear-gradient(160deg,#1a1a28,#101018);display:flex;align-items:center;justify-content:center;padding:18px 0 0}
+  .card svg{width:92%;max-width:420px;height:auto;display:block}
+  .card .body{padding:20px}
+  .card h3{font-size:18px;font-weight:700}
+  .card p{color:var(--muted);font-size:14px;margin-top:6px}
+  .price{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .price b{font-size:16px}
+  .price a{font-size:13px;color:var(--a2);font-weight:600}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:40px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .feat .ico{color:var(--a2);font-size:20px}
+  .feat h3{font-size:15px;margin:10px 0 4px}
+  .feat p{color:var(--muted);font-size:14px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:12px}
+  summary{font-weight:600;cursor:pointer;font-size:15px}
+  details p{color:var(--muted);font-size:14px;margin-top:10px}
+  .band{margin-top:56px;border-radius:20px;padding:44px 36px;background:linear-gradient(120deg,rgba(139,92,246,.18),rgba(34,211,238,.12));border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .band p{color:var(--muted);max-width:520px;margin-top:6px}
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:13px}
+  .frow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="logo" href="#top">PRINTLOFT<b>·3D</b></a>
+  <div>
+    <a class="link" href="#shop">Shop</a>
+    <a class="link" href="#why">Why us</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="https://www.etsy.com/shop/printloft3d" target="_blank" rel="noopener">Visit Etsy shop</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+  <svg class="polys" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 700">
+    <g fill="none" stroke="#8b5cf6" stroke-width="1">
+      <polygon points="90,80 190,40 240,140 160,210 70,170"/>
+      <polygon points="940,90 1060,50 1120,160 1030,240 930,190"/>
+      <polygon points="1050,420 1160,380 1200,500 1110,570 1020,520"/>
+      <polygon points="60,420 170,380 220,500 130,570 30,520"/>
+      <polygon points="480,540 580,500 630,600 540,670 450,620"/>
+    </g>
+    <g fill="#22d3ee" opacity=".25">
+      <circle cx="300" cy="150" r="3"/><circle cx="700" cy="90" r="2.5"/><circle cx="880" cy="330" r="3"/><circle cx="200" cy="560" r="2.5"/><circle cx="1000" cy="620" r="3"/><circle cx="560" cy="300" r="2"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Made to order · Peterborough, UK</p>
+    <h1>3D-printed art for <span>modern walls</span> &amp; warm evenings</h1>
+    <p class="sub">Statement wall sculptures, custom photo lamp shades and geometric planters — printed layer by layer and shipped from the UK.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#shop">Browse the collection</a>
+      <a class="btn btn-ghost" href="#faq">Questions? Read the FAQ</a>
+    </div>
+  </div>
+</header>
+
+<section id="shop"><div class="wrap">
+  <p class="eyebrow">The collection</p>
+  <h2>Small-batch pieces, printed for you</h2>
+  <p class="lead">Every piece is printed to order, quality-checked by hand and packed for a safe journey.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="art">
+      <svg viewBox="0 0 400 340" role="img" aria-label="Geometric white and gold unicorn head wall art">
+        <defs>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f0d060"/><stop offset="1" stop-color="#a8791a"/>
+          </linearGradient>
+        </defs>
+        <polygon points="258,150 310,110 330,180 300,245 268,205" fill="#8a6a1c" opacity=".55"/>
+        <polygon points="268,205 306,240 300,300 252,278 256,235" fill="#b8860b" opacity=".7"/>
+        <polygon points="256,235 290,268 280,330 230,306 242,265" fill="#d4af37" opacity=".8"/>
+        <polygon points="235,92 248,52 262,96" fill="#f2f2f6"/>
+        <polygon points="242,90 248,66 255,92" fill="#d9c9a8"/>
+        <polygon points="235,92 200,18 220,30 246,88" fill="url(#gold)"/>
+        <polygon points="235,92 262,120 275,175 300,225 322,340 228,340 233,268 214,218 186,178 160,158 150,140 140,104 176,76" fill="#f0f0f5"/>
+        <polygon points="150,140 176,76 202,108 186,152" fill="#ffffff"/>
+        <polygon points="235,92 262,120 238,152 204,124" fill="#e4e4ec"/>
+        <polygon points="140,104 150,140 176,150 158,118" fill="#fafafc"/>
+        <polygon points="140,104 112,130 128,150 162,154 150,140" fill="#f7f7fa"/>
+        <circle cx="127" cy="133" r="2.6" fill="#3a3a46"/>
+        <circle cx="207" cy="117" r="5" fill="#8a6d1f"/>
+        <g stroke="#cfcfda" stroke-width="1" opacity=".7" fill="none">
+          <polyline points="176,76 202,108 186,152"/>
+          <polyline points="262,120 238,152 214,218"/>
+          <polyline points="186,178 233,200"/>
+        </g>
+      </svg>
+      </div>
+      <div class="body">
+        <h3>Unicorn wall art</h3>
+        <p>A 180 × 200 cm statement relief in layered white and gold. The centrepiece your wall has been waiting for.</p>
+        <div class="price"><b>£120.00</b><a href="https://www.etsy.com/shop/printloft3d" target="_blank" rel="noopener">View on Etsy →</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Glowing 3D-printed lattice photo lamp shade">
+        <defs>
+          <radialGradient id="warm" cx=".5" cy=".6" r=".6">
+            <stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3d6"/><stop offset=".7" stop-color="#f5c877"/><stop offset="1" stop-color="#e8a94f"/>
+          </linearGradient>
+          <pattern id="lat" width="34" height="34" patternUnits="userSpaceOnUse">
+            <circle cx="17" cy="17" r="15" fill="none" stroke="#c98f3f" stroke-width="2.2"/>
+            <circle cx="0" cy="0" r="15" fill="none" stroke="#c98f3f" stroke-width="2.2"/>
+            <circle cx="34" cy="0" r="15" fill="none" stroke="#c98f3f" stroke-width="2.2"/>
+            <circle cx="0" cy="34" r="15" fill="none" stroke="#c98f3f" stroke-width="2.2"/>
+            <circle cx="34" cy="34" r="15" fill="none" stroke="#c98f3f" stroke-width="2.2"/>
+          </pattern>
+          <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <circle cx="200" cy="160" r="150" fill="url(#warm)"/>
+        <ellipse cx="200" cy="228" rx="52" ry="20" fill="#ffe1a1" opacity=".85" filter="url(#soft)"/>
+        <rect x="148" y="52" width="104" height="176" rx="10" fill="url(#shade)"/>
+        <rect x="148" y="52" width="104" height="176" rx="10" fill="url(#lat)"/>
+        <rect x="148" y="52" width="104" height="176" rx="10" fill="none" stroke="#d8b06a" stroke-width="2"/>
+        <rect x="186" y="228" width="28" height="14" rx="4" fill="#5a4632"/>
+        <rect x="80" y="242" width="240" height="10" rx="5" fill="#2e2e3e"/>
+      </svg>
+      </div>
+      <div class="body">
+        <h3>Custom photo lamp shade</h3>
+        <p>Your own photos printed into a glowing lattice shade. Up to 5 photos, custom sizes available.</p>
+        <div class="price"><b>from £30.00</b><a href="https://www.etsy.com/shop/printloft3d" target="_blank" rel="noopener">View on Etsy →</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Geometric 3D-printed planters with succulents">
+        <rect x="36" y="242" width="328" height="12" rx="6" fill="#2e2e3e"/>
+        <polygon points="92,242 100,206 130,192 158,204 166,242" fill="#eceff3"/>
+        <polyline points="100,206 130,214 158,204" stroke="#cfd4dd" stroke-width="1.5" fill="none"/>
+        <polygon points="112,196 122,168 134,196" fill="#3f9d6b"/>
+        <polygon points="128,196 140,162 152,196" fill="#57b883"/>
+        <polygon points="104,198 108,178 118,196" fill="#2f7d55"/>
+        <polygon points="196,242 206,182 250,166 284,186 294,242" fill="#c47a52"/>
+        <polyline points="206,182 250,196 284,186" stroke="#a5613f" stroke-width="1.5" fill="none"/>
+        <polygon points="226,180 232,138 244,180" fill="#3f9d6b"/>
+        <polygon points="244,180 256,128 266,180" fill="#57b883"/>
+        <polygon points="258,182 272,148 280,182" fill="#2f7d55"/>
+        <polygon points="322,242 330,208 362,198 382,212 386,242" fill="#e8eaee"/>
+        <rect x="344" y="164" width="18" height="42" rx="9" fill="#3f9d6b"/>
+        <polyline points="344,186 334,170" stroke="#3f9d6b" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <polyline points="362,184 372,168" stroke="#3f9d6b" stroke-width="6" stroke-linecap="round" fill="none"/>
+      </svg>
+      </div>
+      <div class="body">
+        <h3>Geometric planters</h3>
+        <p>Faceted planters in matte white and terracotta. Perfect for succulents and small green friends.</p>
+        <div class="price"><b>from £7.00</b><a href="https://www.etsy.com/shop/printloft3d" target="_blank" rel="noopener">View on Etsy →</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="why" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Why Printloft</p>
+  <h2>Printed like art, packed like glassware</h2>
+  <div class="feats">
+    <div class="feat"><div class="ico">✦</div><h3>Made to order</h3><p>Nothing sits in a warehouse. Your piece starts printing when you order it.</p></div>
+    <div class="feat"><div class="ico">◈</div><h3>Custom sizes</h3><p>Need it bigger, smaller, a different colour? Message us for a free quote.</p></div>
+    <div class="feat"><div class="ico">⚡</div><h3>Ships from the UK</h3><p>Dispatched in 3–5 working days with tracked UK delivery.</p></div>
+    <div class="feat"><div class="ico">↺</div><h3>30-day returns</h3><p>Not in love? Return it within 30 days. Personalised orders are final sale.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">FAQ</p>
+  <h2>Good questions, straight answers</h2>
+  <details><summary>How long does an order take?</summary><p>Every piece is made to order. Printing and finishing take 3–5 working days, then it ships tracked from the UK.</p></details>
+  <details><summary>Can I order a custom size or colour?</summary><p>Yes. Custom sizes and colours are our favourite kind of order. Message us with your idea and we'll quote it for free.</p></details>
+  <details><summary>What are the pieces made of?</summary><p>Durable 3D-printing plastics (PLA, PETG and friends) chosen per design for strength and finish.</p></details>
+  <details><summary>What's the returns policy?</summary><p>30-day returns on everything standard. Personalised, custom-made orders are non-returnable unless they arrive damaged.</p></details>
+  <div class="band">
+    <div><h2 style="font-size:24px">Want something that doesn't exist yet?</h2><p>Describe it in the chat bubble in the corner, or browse the full shop on Etsy. Fo, our assistant, answers instantly, day or night.</p></div>
+    <a class="btn btn-primary" href="https://www.etsy.com/shop/printloft3d" target="_blank" rel="noopener">Visit the Etsy shop</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap frow">
+  <span>© 2026 Printloft 3D · demo website by Fo</span>
+  <span>Real orders live at <a href="https://www.etsy.com/shop/printloft3d" style="color:var(--a2)">etsy.com/shop/printloft3d</a></span>
+</div></footer>
+
+<script defer src="https://wajo.ai/widget/loader.js" data-wajo-widget="2ccea8c0-658a-40cd-bc4f-8391cf114f3e"></script>
+</body>
+</html>
